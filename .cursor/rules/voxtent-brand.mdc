@@ -1,0 +1,52 @@
+---
+description: Voxtent LLC brand & entity conventions for every product in the portfolio
+alwaysApply: true
+---
+
+# Voxtent LLC — Brand & Entity Consistency
+
+This product is one brand in the **Voxtent LLC** portfolio. Keep every product
+consistent so search engines consolidate them into one knowledge-graph entity
+and so the brand compounds authority. Apply these on every page/repo.
+
+## Entity architecture (parent + child)
+- Each product keeps its **own brand name + domain + `Organization` schema**.
+- Every product's Organization MUST link up to the parent:
+
+```json
+"parentOrganization": { "@type": "Organization", "name": "Voxtent LLC", "url": "https://voxtent.com/" }
+```
+
+- Never invent alternate spellings. Always exactly **`Voxtent LLC`** and
+  **`https://voxtent.com`** (no trailing variations beyond a single `/`).
+- Put shared values in a single module (e.g. `shared/site.ts` →
+  `PARENT_ORG`, `CONTACT`) and import them; never hardcode the parent in JSX.
+
+## Contact / email convention
+- Brand-wide role addresses live on the **parent domain**: `security@voxtent.com`,
+  `legal@voxtent.com`, `press@voxtent.com`, `privacy@voxtent.com`.
+- Product-specific support may use the product domain (`hello@<product>.com`).
+- Use the SAME address in `SECURITY.md`, `Organization` → `contactPoint`, the
+  footer, and any `/contact` page. Never a personal/free email (gmail/hotmail).
+
+## Schema rules
+- Exactly one `Organization` node per site (`@id` = `https://<product>/#organization`),
+  with `parentOrganization`, `logo`, `contactPoint`, and `sameAs`.
+- `LICENSE` copyright line = `Copyright (c) <year> Voxtent LLC`.
+- Schema must match visible content (see `.cursorrules` §6).
+
+## Git / public-repo hygiene
+- Repos live under the **`voxtent`** GitHub org (e.g. `github.com/voxtent/<product>`).
+- Commit author identity is the shared Voxtent account — username **`gitvoxtent`**,
+  email **`git@voxtent.com`** (never a personal inbox):
+
+```bash
+git config user.name "gitvoxtent"
+git config user.email "git@voxtent.com"
+```
+
+- No secrets in code or history before a repo goes public.
+
+## Cross-promotion (portfolio linking)
+- Footer/about may link sibling Voxtent products with descriptive anchor text
+  ("More tools from Voxtent: …") to pass internal authority — never "click here".

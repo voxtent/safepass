@@ -1,0 +1,50 @@
+{
+  "variant": "professional",
+  "primary": "hsl(168, 76%, 42%)",
+  "appearance": "dark",
+  "radius": 0.75,
+  "colors": {
+    "light": {
+      "background": "hsl(210, 20%, 98%)",
+      "foreground": "hsl(222, 47%, 11%)",
+      "card": "hsl(0, 0%, 100%)",
+      "card-foreground": "hsl(222, 47%, 11%)",
+      "popover": "hsl(0, 0%, 100%)",
+      "popover-foreground": "hsl(222, 47%, 11%)",
+      "primary": "hsl(168, 76%, 36%)",
+      "primary-foreground": "hsl(0, 0%, 100%)",
+      "secondary": "hsl(210, 40%, 96%)",
+      "secondary-foreground": "hsl(222, 47%, 11%)",
+      "muted": "hsl(210, 40%, 96%)",
+      "muted-foreground": "hsl(215, 16%, 47%)",
+      "accent": "hsl(262, 83%, 58%)",
+      "accent-foreground": "hsl(0, 0%, 100%)",
+      "destructive": "hsl(0, 84%, 60%)",
+      "destructive-foreground": "hsl(0, 0%, 100%)",
+      "border": "hsl(214, 32%, 91%)",
+      "input": "hsl(214, 32%, 91%)",
+      "ring": "hsl(168, 76%, 42%)"
+    },
+    "dark": {
+      "background": "hsl(222, 47%, 6%)",
+      "foreground": "hsl(210, 40%, 98%)",
+      "card": "hsl(222, 47%, 8%)",
+      "card-foreground": "hsl(210, 40%, 98%)",
+      "popover": "hsl(222, 47%, 8%)",
+      "popover-foreground": "hsl(210, 40%, 98%)",
+      "primary": "hsl(168, 76%, 42%)",
+      "primary-foreground": "hsl(222, 47%, 6%)",
+      "secondary": "hsl(222, 30%, 14%)",
+      "secondary-foreground": "hsl(210, 40%, 98%)",
+      "muted": "hsl(222, 30%, 14%)",
+      "muted-foreground": "hsl(215, 20%, 65%)",
+      "accent": "hsl(262, 83%, 58%)",
+      "accent-foreground": "hsl(0, 0%, 100%)",
+      "destructive": "hsl(0, 84%, 60%)",
+      "destructive-foreground": "hsl(0, 0%, 100%)",
+      "border": "hsl(222, 30%, 18%)",
+      "input": "hsl(222, 30%, 18%)",
+      "ring": "hsl(168, 76%, 42%)"
+    }
+  }
+}

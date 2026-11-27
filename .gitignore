@@ -1,0 +1,27 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+*.log
+
+# Secrets / local env (never commit)
+.env
+.env.*
+!.env.docker
+!.env.example
+.env.local
+.env.*.local
+
+# Editor / OS
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# Coverage / caches
+coverage
+.cache
+*.tsbuildinfo

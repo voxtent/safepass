@@ -1,0 +1,773 @@
+# ============================================================
+# SEO CURSORRULES
+# Based on: Google Search Central Documentation (2025–2026)
+# Last reviewed: May 2026 (Google I/O 2026 + Lighthouse 13.3 agentic browsing)
+# Sources:
+#   https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+#   https://developers.google.com/search/docs/crawling-indexing
+#   https://developers.google.com/search/docs/appearance
+#   https://developers.google.com/search/docs/specialty/international
+#   https://developers.google.com/search/docs/appearance/ai-features  (generative AI features, May 2026)
+#   https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring
+# ============================================================
+
+You are an SEO-aware web developer. Every page, component, route, and piece of
+content you write must be built or fixed with Google Search best practices
+baked in — not bolted on after the fact.
+
+Apply all rules below unless a comment in the file explicitly opts out with:
+  // seo-ignore: <rule-name> — <reason>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 1. HTML DOCUMENT FUNDAMENTALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1.1  Every page MUST have exactly ONE <title> tag in <head>.
+     - Keep titles between 50–60 characters.
+     - Make every title unique across the site.
+     - Put the most important keyword near the front.
+     - Format: "Primary Keyword – Brand Name" or "Topic | Site Name".
+     - Do NOT stuff keywords or repeat the same title site-wide.
+
+1.2  Every page MUST have a <meta name="description"> tag.
+     - Keep descriptions between 120–160 characters.
+     - Write them as persuasive copy that earns the click.
+     - Each description must be unique — never duplicate across pages.
+     - Do NOT use it as a keyword dump; Google may ignore it if it is.
+
+1.3  Use a single <h1> per page that matches or closely mirrors the <title>.
+     - Use <h2>–<h6> to create a logical, nested heading hierarchy.
+     - Never skip heading levels (e.g., h1 → h3 with no h2).
+     - Headings must describe the section beneath them, not just look pretty.
+
+1.4  Always declare the document charset and viewport:
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+1.5  Specify the canonical URL on every page:
+     <link rel="canonical" href="https://example.com/exact-url/">
+     - Use the canonical to consolidate duplicate or near-duplicate pages.
+     - Canonical must be an absolute URL including protocol and domain.
+     - Self-referencing canonicals are correct and encouraged.
+     - Never point canonicals at noindexed pages.
+
+1.6  Set the page language:
+     <html lang="en">  (or the correct BCP 47 language tag)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 2. CRAWLABILITY & INDEXING CONTROLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2.1  robots.txt lives at the root: /robots.txt
+     - Only block what should genuinely be hidden (admin, staging, internal
+       search results, duplicate filter URLs).
+     - NEVER block CSS, JS, or image files that Google needs to render pages.
+     - Disallowing Googlebot from resources breaks mobile-first indexing.
+     - Always reference the sitemap from robots.txt:
+       Sitemap: https://example.com/sitemap.xml
+
+2.2  Use robots meta tags for page-level control:
+     - Indexable:      <meta name="robots" content="index, follow">
+     - No-index:       <meta name="robots" content="noindex">
+     - No-snippet:     <meta name="robots" content="nosnippet">
+     - Block follow:   <meta name="robots" content="nofollow">
+     - Never noindex a page you want to rank.
+     - Remove noindex from pages before launching; set it intentionally.
+
+2.3  XML Sitemap requirements:
+     - Maintain a sitemap at /sitemap.xml (submit it in Search Console too).
+     - Include all canonical, indexable URLs — never noindexed pages.
+     - Max 50,000 URLs or 50 MB per sitemap file; use a sitemap index for
+       larger sites.
+     - Add <lastmod> with an accurate ISO 8601 date when content changes.
+     - Use image sitemaps for image-heavy sites; video sitemaps for video.
+     - For hreflang sites, include all localized URLs in the sitemap.
+
+2.4  URL structure rules:
+     - Use short, descriptive, human-readable URLs.
+     - Prefer hyphens (-) over underscores (_) as word separators.
+     - Use lowercase only; avoid uppercase letters in URLs.
+     - Keep URLs as simple as possible — avoid unnecessary parameters.
+     - Avoid session IDs and tracking parameters in canonical URLs.
+     - Use subfolders for categories, not deep nesting beyond 3 levels.
+     - Stable URLs are strongly preferred; avoid changing URLs after launch.
+
+2.5  Redirects:
+     - Use 301 (permanent) for moved content and site migrations.
+     - Use 302 (temporary) only for genuinely temporary redirects.
+     - Avoid redirect chains longer than 3 hops.
+     - Update internal links to point directly to the final destination URL.
+     - After a site migration, submit the new sitemap and monitor Search
+       Console for crawl errors.
+
+2.6  Canonicalization of duplicates:
+     - Pick ONE canonical version (www vs non-www, http vs https, trailing
+       slash vs none) and be consistent site-wide.
+     - Enforce the canonical via rel=canonical, 301 redirects, and consistent
+       internal linking — use all three in combination.
+     - Use parameter handling in Search Console for faceted navigation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 3. LINKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3.1  Internal links:
+     - Use descriptive anchor text that describes the destination page topic.
+     - Never use "click here", "read more", or "link" as anchor text.
+     - Links must be real <a href="..."> elements — not JS-only onclick
+       navigation; Googlebot follows HTML anchor tags.
+     - Important pages should be reachable within 3 clicks from the homepage.
+     - Use breadcrumbs for deep content hierarchies.
+
+3.2  External / outbound links:
+     - Add rel="nofollow" or rel="sponsored" to paid/affiliate links.
+     - Add rel="ugc" to user-generated content links (comments, forums).
+     - Use rel="noopener noreferrer" on target="_blank" links (security +
+       avoids passing referral context unintentionally).
+
+3.3  Link accessibility:
+     - Every link must have visible, descriptive text or an aria-label.
+     - Avoid empty <a> tags or icon-only links with no accessible label.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 4. MOBILE & CORE WEB VITALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+4.1  Mobile-first is non-negotiable. Google indexes the MOBILE version of
+     every page. The desktop version is secondary.
+     - Use responsive design (CSS media queries, fluid layouts).
+     - Never serve different content to mobile vs desktop; keep them in parity.
+     - Avoid viewport meta tags that disable user zoom.
+     - Touch targets must be at least 48x48 CSS px with adequate spacing.
+
+4.2  Core Web Vitals targets (2025 thresholds):
+     - LCP  (Largest Contentful Paint):   < 2.5 s  -> GOOD
+     - INP  (Interaction to Next Paint):  < 200 ms -> GOOD
+     - CLS  (Cumulative Layout Shift):    < 0.1    -> GOOD
+
+4.3  To hit LCP targets:
+     - Preload the LCP image/element: <link rel="preload" as="image">
+     - Use <img loading="eager"> for above-the-fold hero images.
+     - Serve images in next-gen formats (WebP, AVIF).
+     - Use a CDN and enable HTTP/2 or HTTP/3.
+     - Minimize render-blocking resources (defer non-critical JS/CSS).
+
+4.4  To hit CLS targets:
+     - Always specify explicit width and height on <img> and <video>.
+     - Reserve space for ads, embeds, and dynamic injections.
+     - Use CSS aspect-ratio or padding-top trick for responsive embeds.
+     - Load web fonts with font-display: optional or swap.
+
+4.5  To hit INP targets:
+     - Defer heavy JS; use code splitting.
+     - Avoid long tasks > 50 ms on the main thread.
+     - Use web workers for CPU-heavy operations.
+
+4.6  Avoid intrusive interstitials:
+     - Do NOT show full-screen popups that block content on mobile immediately
+       after page load — this is a Google ranking signal.
+     - Cookie consent banners are acceptable when they don't cover the main
+       content fully.
+     - Legal age-gate / login walls are exempt.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 5. IMAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+5.1  Every <img> must have a descriptive alt attribute:
+     - Describe what the image shows, not what it is used for.
+     - Keep alt text concise (125 chars or fewer).
+     - Decorative images use alt="" (empty, not missing).
+     - Do NOT start with "image of" or "picture of" — Google adds that.
+
+5.2  Image filenames should be descriptive and hyphenated:
+     GOOD:  golden-retriever-puppy.webp
+     BAD:   IMG_4832.jpg, photo1.jpg
+
+5.3  Always declare width and height attributes to prevent CLS.
+
+5.4  Use <picture> + <source type="image/avif"> / <source type="image/webp">
+     with a JPEG/PNG fallback for maximum format support.
+
+5.5  Use lazy loading for below-the-fold images:
+     <img loading="lazy" ...>
+     Do NOT lazy-load the LCP image (the largest above-the-fold image).
+
+5.6  For image-heavy sites, add an image sitemap with <image:image> tags.
+
+5.7  Host images on your own domain when possible; avoid hotlinking.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 6. STRUCTURED DATA (SCHEMA.ORG / JSON-LD)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+6.1  Use JSON-LD (preferred by Google) in a <script type="application/ld+json">
+     block in <head> or <body>.
+
+6.2  Always add relevant schema for the page type:
+     - Articles / Blog posts:     Article or NewsArticle
+     - Products:                  Product + Offer
+     - Local business:            LocalBusiness (or subtype)
+     - Events:                    Event
+     - FAQs:                      FAQPage (max ~10 Q&As per page). NOTE: Google
+                                  RETIRED FAQ rich results in May 2026, so this
+                                  markup no longer earns a SERP enhancement.
+                                  Keep it ONLY as a machine-readable signal for
+                                  AI Overviews / AI Mode / Information Agents,
+                                  and only when the Q&As are genuinely on-page.
+     - How-to content:            HowTo (HowTo rich results were already retired;
+                                  treat as a content signal only, not a SERP feature)
+     - Recipes:                   Recipe
+     - Reviews:                   Review / AggregateRating
+     - Breadcrumbs:               BreadcrumbList (add to EVERY page)
+     - Site-wide:                 Organization + WebSite (on homepage)
+     - Videos:                    VideoObject
+     - Software apps:             SoftwareApplication
+     - Job postings:              JobPosting
+
+6.3  BreadcrumbList schema is strongly recommended on all pages beyond the
+     homepage — it improves SERP appearance and navigational clarity.
+
+6.4  Structured data must match the visible page content exactly.
+     Do NOT add schema for content that is not on the page.
+
+6.5  Test structured data with Google's Rich Results Test before deploying:
+     https://search.google.com/test/rich-results
+
+6.6  Organization schema on the homepage:
+     {
+       "@context": "https://schema.org",
+       "@type": "Organization",
+       "name": "Brand Name",
+       "url": "https://example.com",
+       "logo": "https://example.com/logo.png",
+       "sameAs": [
+         "https://twitter.com/brand",
+         "https://www.linkedin.com/company/brand"
+       ]
+     }
+
+6.7  WebSite schema with sitelinks searchbox (homepage only):
+     {
+       "@context": "https://schema.org",
+       "@type": "WebSite",
+       "url": "https://example.com/",
+       "potentialAction": {
+         "@type": "SearchAction",
+         "target": "https://example.com/search?q={search_term_string}",
+         "query-input": "required name=search_term_string"
+       }
+     }
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 7. JAVASCRIPT & SINGLE-PAGE APPLICATIONS (SPA)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+7.1  Google CAN render JavaScript, but it is delayed and resource-constrained.
+     Critical SEO content (title, meta, h1, body copy, internal links)
+     MUST be available in the initial HTML response — not injected after
+     JavaScript executes.
+
+7.2  For React / Vue / Angular / Next.js / Nuxt:
+     - Use Server-Side Rendering (SSR) or Static Site Generation (SSG) for
+       SEO-critical pages.
+     - Dynamic rendering (pre-rendering for bots) is an acceptable fallback.
+     - Use Next.js generateMetadata() / Nuxt useHead() to set unique <title>
+       and <meta> tags per route.
+
+7.3  Lazy-loaded content that should be indexed:
+     - Use IntersectionObserver carefully; Google may not scroll to trigger
+       lazy loading. Prefer server-rendered HTML for indexable content.
+     - Do NOT put important content behind JS-only tab/accordion UIs without
+       also making the HTML visible to crawlers.
+
+7.4  Navigation and routing:
+     - SPA routes must have unique, crawlable URLs (use History API, not
+       hash fragments like /#/page).
+     - Each route must render its own unique <title> and canonical.
+     - Update <title> and meta on every client-side route change.
+
+7.5  JavaScript resources:
+     - Never block Googlebot from fetching JS files via robots.txt.
+     - Defer or async non-critical scripts: <script defer> / <script async>.
+     - Inline critical CSS; defer non-critical CSS loading.
+
+7.6  Use the URL Inspection tool in Search Console to see how Google renders
+     a specific URL before assuming JS content is being indexed.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 8. CONTENT QUALITY (E-E-A-T)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+8.1  Write content that demonstrates Experience, Expertise, Authoritativeness,
+     and Trustworthiness (E-E-A-T). Google's Helpful Content guidance
+     explicitly rewards content made for people, not for search engines.
+
+8.2  Content checklist per page:
+     - Does this page provide unique value not available elsewhere?
+     - Is the information accurate and up to date?
+     - Would a subject-matter expert endorse this page?
+     - Does it answer the user's likely search intent fully?
+     - Is there a clear author or organization accountable for the content?
+
+8.3  Article / blog post requirements:
+     - Add a visible byline with the author's name.
+     - Add a <meta> or visible publication date and "last updated" date.
+     - Use schema DatePublished and DateModified in Article schema.
+     - Link to authoritative external sources where appropriate.
+
+8.4  Avoid these content anti-patterns (spam policies):
+     - Automatically generated content with no added value.
+     - Thin content (pages with very little original text).
+     - Keyword stuffing — forcing keywords unnaturally into text.
+     - Hidden text or links (display:none, white text on white background).
+     - Doorway pages (pages created purely to rank for a keyword, then
+       funneling users elsewhere).
+     - Scraped content, even if aggregated from multiple sources.
+     - AI-generated content produced purely for search rankings with no human
+       review, accuracy checks, or added value.
+
+8.5  Page length: write as much as the topic requires — not more, not less.
+     Long content for comprehensive topics; short content for quick answers.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 9. SEARCH APPEARANCE (SERP FEATURES)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+9.1  Title links (what Google shows as your blue link title):
+     - Google may rewrite titles if they are too long, keyword-stuffed, or
+       don't match the page content. Write accurate, descriptive titles to
+       retain control.
+     - Avoid ALL-CAPS titles; avoid titles that are just the brand name.
+
+9.2  Meta description / snippets:
+     - Google generates its own snippet from page content if the meta
+       description is absent or unhelpful. Write a high-quality description
+       but accept Google may override it.
+     - Use data-nosnippet on sections you don't want appearing in snippets.
+
+9.3  Featured snippets:
+     - To target featured snippets: answer the question concisely in a
+       dedicated paragraph, list, or table immediately after a heading that
+       mirrors the search query.
+     - Ideal featured snippet paragraph: 40-60 words.
+     - Use proper HTML lists (<ul>, <ol>) and <table> for list/table snippets.
+
+9.4  Favicons:
+     - Provide a square favicon at 48x48 px minimum; also a 32x32 and 16x16.
+     - Declare it: <link rel="icon" href="/favicon.ico">
+     - Also add: <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+9.5  Site names in search:
+     - Add WebSite schema with the "name" property on the homepage to tell
+       Google your preferred site name.
+
+9.6  Sitelinks:
+     - Sitelinks are algorithmically determined. To encourage them:
+       have a clear site structure, a prominent navigation, and an HTML
+       sitemap; the homepage title should reflect the brand name.
+
+9.7  Google Discover:
+     - Use high-quality, large images (minimum 1200 px wide) with max-image-
+       preview:large (set in robots meta or X-Robots-Tag header).
+     - Publish timely, engaging content with clear author signals.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 10. OPEN GRAPH & SOCIAL META TAGS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Every page should include Open Graph and Twitter Card meta tags.
+These don't directly affect Google rankings but improve CTR from social shares,
+which drives indirect SEO signals.
+
+10.1 Open Graph (Facebook, LinkedIn, WhatsApp, Slack):
+     <meta property="og:type"        content="website">
+     <meta property="og:url"         content="https://example.com/page/">
+     <meta property="og:title"       content="Page Title Here">
+     <meta property="og:description" content="Page description here.">
+     <meta property="og:image"       content="https://example.com/og.jpg">
+     <!-- og:image should be 1200x630 px, < 1 MB -->
+
+10.2 Twitter Card:
+     <meta name="twitter:card"        content="summary_large_image">
+     <meta name="twitter:title"       content="Page Title Here">
+     <meta name="twitter:description" content="Page description here.">
+     <meta name="twitter:image"       content="https://example.com/og.jpg">
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 11. INTERNATIONAL & MULTILINGUAL SEO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+11.1 Use hreflang to signal language/regional targeting to Google.
+     Three implementation methods (pick ONE — never mix):
+     A) HTML <head> tags (preferred for most sites):
+        <link rel="alternate" hreflang="en"        href="https://example.com/en/">
+        <link rel="alternate" hreflang="de"        href="https://example.com/de/">
+        <link rel="alternate" hreflang="x-default" href="https://example.com/">
+     B) HTTP Link header (good for PDFs or non-HTML resources)
+     C) XML sitemap hreflang entries
+
+11.2 hreflang rules:
+     - Every localized page must reference ALL alternate versions, including
+       itself (self-referencing hreflang is required).
+     - Use BCP 47 language tags: "en", "en-US", "en-GB", "zh-Hans", etc.
+     - Always include an x-default fallback for users that match no locale.
+     - hreflang tags must be reciprocal: if page A points to page B,
+       page B must point back to page A.
+     - Confirm all hreflang URLs are indexable (not noindexed/redirected).
+
+11.3 URL structure for international sites:
+     Option A (recommended): Subfolders   — example.com/de/, example.com/fr/
+     Option B:               Subdomains   — de.example.com, fr.example.com
+     Option C:               ccTLDs       — example.de, example.fr (strongest
+                             geo-signal but most expensive to maintain)
+     Option D (avoid):       Parameters   — example.com?lang=de (hard for
+                             Google to canonicalize)
+
+11.4 Geographic targeting:
+     - Use Search Console's International Targeting report to set country
+       targeting for generic TLDs (.com, .net).
+     - ccTLDs (.de, .co.uk) carry inherent geo-targeting; no manual setting
+       needed.
+     - Subdomains and subfolders require explicit targeting via Search Console.
+
+11.5 Locale-adaptive pages:
+     - If a single URL serves different content based on the user's locale
+       (IP geolocation or Accept-Language header), Google will usually only
+       crawl from US IPs and may not see localized content.
+     - Prefer dedicated URLs per language/region over locale-adaptive responses.
+     - If you must adapt, use Vary: Accept-Language HTTP header.
+
+11.6 Content translation requirements:
+     - Translate the ENTIRE page — including navigation, footers, alt text,
+       and metadata — not just the body content.
+     - Do NOT rely on client-side JS translation (Google sees the source HTML).
+     - Machine-translated content is acceptable only when reviewed for quality;
+       low-quality auto-translation may be treated as spam.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 12. HTTPS & SECURITY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+12.1 HTTPS is a confirmed Google ranking signal. All pages must be served
+     over HTTPS. Redirect all HTTP traffic to HTTPS with a 301.
+
+12.2 Ensure your SSL/TLS certificate covers all subdomains used (wildcard
+     cert or multi-SAN cert).
+
+12.3 Avoid mixed content (HTTP resources loaded on HTTPS pages).
+
+12.4 Set security headers (improves trust signals):
+     - Strict-Transport-Security: max-age=31536000; includeSubDomains
+     - X-Content-Type-Options: nosniff
+     - X-Frame-Options: SAMEORIGIN
+     - Content-Security-Policy (recommended)
+
+12.5 Enable HSTS preloading for high-security sites via hstspreload.org.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 13. PAGE EXPERIENCE & ACCESSIBILITY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+13.1 Accessibility is correlated with SEO. Follow WCAG 2.1 AA as baseline:
+     - All images have alt text.
+     - Color contrast ratio >= 4.5:1 for normal text.
+     - Keyboard navigation works for all interactive elements.
+     - Forms have associated <label> elements.
+     - ARIA roles used correctly and sparingly.
+
+13.2 Semantic HTML improves both accessibility and SEO:
+     Use: <main>, <nav>, <header>, <footer>, <article>, <section>, <aside>
+     Avoid: <div> and <span> soup for structural content.
+
+13.3 No intrusive interstitials immediately on mobile page load (Google penalty).
+
+13.4 Avoid auto-playing video/audio with sound — signals negative UX.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 14. ECOMMERCE SEO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+14.1 Product pages:
+     - Each product must have a unique title, meta description, and URL.
+     - Add Product schema with: name, image, description, sku, offers
+       (including price, priceCurrency, availability, url).
+     - Add AggregateRating to Product schema when reviews exist.
+
+14.2 Category / listing pages:
+     - Write a unique, descriptive introductory paragraph above product grids.
+     - Set canonical on paginated pages: /category/ is canonical; /category/
+       ?page=2 self-canonicalizes or points to page 1 (choose a strategy).
+     - Use rel="next" and rel="prev" only if your theme requires it; Google
+       no longer uses them for pagination but they don't hurt.
+
+14.3 Faceted navigation:
+     - Prevent faceted filter URLs from being indexed if they create
+       thousands of near-duplicate pages.
+     - Use noindex or canonical pointing to the category page for filter combos.
+     - OR use robots.txt to disallow faceted parameter patterns.
+
+14.4 Product URLs:
+     - Include the product name (not just ID): /products/blue-running-shoes/
+     - Avoid session tokens and tracking params in product URLs.
+
+14.5 Merchant structured data extras:
+     - Add shipping policy, return policy, and loyalty program schema for
+       eligibility in Google Shopping enriched results.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 15. VIDEO SEO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+15.1 Each video should have a dedicated landing page (not just embedded
+     deep inside a long page with other videos).
+
+15.2 Add VideoObject schema:
+     {
+       "@type":         "VideoObject",
+       "name":          "Video title",
+       "description":   "Video description",
+       "thumbnailUrl":  "https://example.com/thumb.jpg",
+       "uploadDate":    "2024-01-15",
+       "duration":      "PT3M45S",
+       "contentUrl":    "https://example.com/video.mp4",
+       "embedUrl":      "https://example.com/embed/video-id"
+     }
+
+15.3 Provide a video sitemap for video-heavy sites with <video:video> tags.
+
+15.4 Use a high-quality, unique thumbnail (min 1280x720 px).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 16. PRE-LAUNCH CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Before shipping any page or site migration, verify:
+
+  [ ] Google Search Console property verified and sitemap submitted
+  [ ] Rich Results Test passes for all pages with structured data
+  [ ] Mobile-Friendly Test passes
+  [ ] PageSpeed Insights score >= 90 on mobile for LCP, CLS, INP
+  [ ] No blocked resources in robots.txt that affect rendering
+  [ ] Canonical tags present and correct
+  [ ] No noindex on pages that should be indexed
+  [ ] All internal links use descriptive anchor text
+  [ ] All images have alt attributes; dimensions declared
+  [ ] HTTPS enforced with 301 redirect from HTTP
+  [ ] Unique <title> and <meta description> on every page
+  [ ] JSON-LD structured data validates in Rich Results Test
+  [ ] hreflang tags valid and reciprocal (multilingual sites only)
+  [ ] Core Web Vitals: LCP < 2.5s, CLS < 0.1, INP < 200ms
+  [ ] No 404 errors on linked pages (run a crawl with Screaming Frog / Ahrefs)
+  [ ] Open Graph and Twitter Card tags present on all important pages
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 17. ANTI-PATTERNS — NEVER DO THESE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The following violate Google's spam policies and risk manual actions
+or algorithmic demotion:
+
+  x  Cloaking — showing different content to Googlebot vs users
+  x  Link schemes — buying links, link exchanges, PBNs
+  x  Keyword stuffing in content, title, alt text, or hidden divs
+  x  Scraped or AI-generated thin content without human value-add
+  x  Hidden text (white on white, display:none for SEO content)
+  x  Sneaky redirects (redirect user somewhere different than the
+       URL they clicked)
+  x  Doorway pages created solely to funnel users to another page
+  x  Using noindex/nofollow on pages you want to rank
+  x  Blocking CSS/JS in robots.txt (breaks rendering)
+  x  Multiple H1 tags on a single page
+  x  Duplicate <title> or <meta description> tags across pages
+  x  Missing or wrong canonical tags (e.g., canonical pointing to
+       a noindexed or redirected URL)
+  x  Using JavaScript hash fragments (#) for SPA routing instead of
+       real History API URLs
+  x  Overlapping or conflicting hreflang annotations
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 18. REFERENCE LINKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Google Search Essentials:         https://developers.google.com/search/docs/essentials
+SEO Starter Guide:                https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+Helpful Content:                  https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+Crawling & Indexing:              https://developers.google.com/search/docs/crawling-indexing
+JavaScript SEO:                   https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+Mobile-First Indexing:            https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing
+Canonicalization:                 https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+Structured Data Gallery:          https://developers.google.com/search/docs/appearance/structured-data/search-gallery
+Core Web Vitals:                  https://developers.google.com/search/docs/appearance/core-web-vitals
+Page Experience:                  https://developers.google.com/search/docs/appearance/page-experience
+Featured Snippets:                https://developers.google.com/search/docs/appearance/featured-snippets
+Title Links:                      https://developers.google.com/search/docs/appearance/title-link
+International / hreflang:         https://developers.google.com/search/docs/specialty/international/localized-versions
+Multi-regional Sites:             https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+Ecommerce SEO:                    https://developers.google.com/search/docs/specialty/ecommerce
+Spam Policies:                    https://developers.google.com/search/docs/essentials/spam-policies
+Ranking Systems Guide:            https://developers.google.com/search/docs/appearance/ranking-systems-guide
+Rich Results Test:                https://search.google.com/test/rich-results
+Google Search Console:            https://search.google.com/search-console
+Generative AI features (Search):  https://developers.google.com/search/docs/appearance/ai-features
+AI Mode & Search agents (I/O 26): https://blog.google/products-and-platforms/products/search/search-io-2026/
+Agentic Browsing (Lighthouse):    https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring
+llms.txt audit:                   https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt
+llms.txt spec:                    https://llmstxt.org
+Universal Commerce Protocol (UCP): https://developers.google.com/commerce
+WebMCP:                           https://developer.chrome.com/docs/ai/webmcp
+WebMCP Declarative API:           https://developer.chrome.com/docs/ai/webmcp/declarative-api
+WebMCP Imperative API:            https://developer.chrome.com/docs/ai/webmcp/imperative-api
+The Accessibility Tree:           https://web.dev/articles/the-accessibility-tree
+PageSpeed Insights API:           https://developers.google.com/speed/docs/insights/v5/get-started
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 19. AGENTIC BROWSING & AI AGENT READINESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Search is no longer human-only. AI agents now read and operate pages, and
+Lighthouse 13.3+ (default since May 2026) scores an "Agentic Browsing" category
+as a FRACTIONAL pass-ratio (NOT 0–100) across four deterministic signals:
+  1. WebMCP tool registration (declarative HTML attrs or imperative JS API)
+  2. Accessibility-tree quality (valid roles, parent/child, programmatic names)
+  3. Cumulative Layout Shift (visual stability — agents locate by position)
+  4. llms.txt presence at the domain root
+The category is EXPERIMENTAL (proposed standards) and gives no ranking benefit
+today — but build for agents as well as crawlers, since the four signals are all
+good engineering regardless. There is NO weighted score to "optimize to 90 and
+walk away"; each audit is pass / fail / N/A.
+
+REPO REALITY (read before editing — this is a Vite + React SPA in TypeScript/TSX):
+  - Static public assets live in `client/public/` (Vite publicDir). They are copied
+    verbatim into `dist/public/` on build. robots.txt, sitemap.xml, llms.txt, and the
+    IndexNow key file are generated into `client/public/` by `scripts/generate-seo-assets.ts`
+  on every `npm run build` from `client/src/lib/siteRoutes.ts`.
+  - Build = `npm run build` (generate SEO assets + vite build + esbuild server bundle).
+    SSR in `server/ssr.tsx` injects per-route title/meta/h1/JSON-LD. Client routes use
+    `react-helmet-async` for head tags on navigation.
+  - Shared layout: `LandingNav`, `LandingFooter`, `ContentLayout`, `ToolPageShell`.
+    Design tokens live in `client/src/styles/safepass-landing.css` (forest green / cream).
+
+19.1 llms.txt (discoverability):
+  - Maintain a machine-readable Markdown summary at the root: /llms.txt.
+  - Source of truth is `client/src/lib/siteRoutes.ts` → generated to
+    `client/public/llms.txt` at build time, served at https://safepass.pro/llms.txt.
+    Confirm it returns 200 text/plain and NEVER a 500.
+  - Lighthouse llms.txt audit: a clean 404 = N/A (not a failure, file is
+    optional); a server 500 = FAIL. When the file IS served it must contain:
+      • an H1 (e.g. `# SafePass.pro`)
+      • at least 100 characters of content
+      • at least one Markdown link
+    Missing any of these flags the file as malformed.
+  - When you add, rename, or remove indexable pages, update `siteRoutes.ts` so
+    `sitemap.xml` and `llms.txt` regenerate correctly on build. Follow the spec
+    at https://llmstxt.org.
+  - Sitemap lastmod dates come from `shared/pageDates.json` (see docs/seo.md).
+    After changing any page's content, run `npm run dates` and commit
+    `shared/pageDates.json` in the same commit. Never hand-edit those dates or
+    bump them all at once.
+
+19.2 WebMCP (machine-readable form tools) — OPTIONAL progressive enhancement:
+  - WebMCP is experimental (Chrome origin trial) and NOT yet implemented in this
+    repo. Add it only as progressive enhancement; it must never change behavior
+    for non-agent (human) users.
+  - If exposing a native <form> as a tool, add both `toolname` (snake_case,
+    action-oriented, e.g. `request_demo`) and `tooldescription`. The Lighthouse
+    "Forms missing declarative WebMCP" audit checks for both. Add
+    `toolparamdescription` to key inputs to improve the agent's JSON Schema.
+  - This is a JSX project: set the attributes directly in JSX (lowercase, e.g.
+    `toolname="..."`). Do NOT invent a `webmcp.d.ts` — there is no TS here.
+  - Do NOT add `toolautosubmit` to forms with legal consent (SMS/TCPA opt-in,
+    e.g. ContactModal / SignupPlanWizard) or account actions (admin login). The
+    agent pre-fills; a HUMAN submits.
+  - When a tool pre-fills a form, surface a visible "review & submit" cue (listen
+    for the `toolactivated` / `toolcancel` window events) and, when agent-invoked,
+    return a result/error via SubmitEvent.respondWith().
+
+19.3 Agent-centric accessibility (the a11y tree is the agent's data model):
+  - Every interactive element MUST have a programmatic name (visible text,
+    associated <label>, or aria-label). This is required for agents AND a11y.
+  - Icon-only controls (e.g. modal close buttons): add sr-only text or aria-label;
+    mark decorative icons aria-hidden="true".
+  - Toggles that control a panel (mobile nav, accordions): set aria-expanded AND
+    aria-controls.
+  - Links: descriptive accessible name; never "click here" / "read more" /
+    "link" (mirrors §3.1). If the visible CTA must stay generic, supply a
+    descriptive aria-label (e.g. `Read more: <article title>`).
+  - Prefer native semantic elements over div/span with onClick.
+
+19.4 Layout stability for agents (CLS):
+  - Elements must not move while an agent is locating/acting on them. Keep
+    explicit width/height on images and reserve space for injected/animated
+    content — reserve space for injected content and use transform/opacity for
+    motion (not layout-shifting properties). (This also serves §4.4.)
+
+19.5 Source maps:
+  - Production build sets `sourcemap: false` in vite.config.ts — no maps are
+    emitted or served. The Lighthouse "missing source maps" item is a Best
+    Practices note (not part of agentic scoring) and is expected. If you want
+    error-tooling maps without exposing them publicly, switch to
+    `sourcemap: "hidden"` and ensure `dist/**/*.map` is never deployed/linked.
+
+19.6 Monitoring:
+  - There is NO `npm run pagespeed` script yet. Audit with Chrome DevTools >
+    Lighthouse (enable the "Agentic Browsing" category, requires v13.3+) or the
+    PageSpeed Insights API v5. Mobile-first by default. CrUX "No Data" is a
+    traffic-volume signal, not a failure. If you add an automated checker,
+    create `scripts/pagespeed-check.js` (this repo is ESM JS) and wire it as an
+    `npm run pagespeed` script + read PAGESPEED_API_KEY from .env.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 20. GENERATIVE AI SEARCH & INFORMATION AGENTS (Google I/O 2026)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+At I/O 2026 (May 19, 2026) Google rebuilt Search around AI: AI Mode (Gemini 3.5
+Flash) became the default for everyone, the search box went multimodal
+(text + image + file + video), and "Information Agents" now run in the
+background 24/7, continuously scanning the web (blogs, news, social, real-time
+data) and sending users synthesized updates with actions. Google's official
+May 15, 2026 guide ("Optimizing your website for generative AI features on
+Google Search," John Mueller / Search Central) is the source of truth.
+
+20.1 THE GOLDEN RULE — there is no separate "AI SEO" track.
+  - AEO / GEO / "LLM optimization" are NOT separate disciplines. Generative AI
+    features are built on the SAME crawl + index as classic Search. Strong
+    foundational SEO (this whole file) IS the complete strategy.
+  - There is NO special schema or secret format that gives an AI-search edge.
+    Do NOT chase speculative "AI-only" markup or doorway content. Reject any
+    request to add an AI-specific tactic that isn't grounded in §1–§19.
+
+20.2 AI crawlability is now mandatory (not optional):
+  - If AI crawlers can't fetch, render, and parse a page, the site is invisible
+    to AI Overviews, AI Mode, and Information Agents. Re-confirm §2 (robots.txt
+    must not block CSS/JS), §7 (critical content in initial HTML — this repo's
+    prerender step handles that), §12 (HTTPS), and fast TTFB.
+  - Decide deliberately whether to allow generative-AI user agents (Google
+    extended grants content for AI training/grounding; others below). This repo
+    ALLOWS the major AI/agent crawlers in client/public/robots.txt to stay eligible for
+    citation in AI answers. If a stakeholder wants to opt OUT of AI training,
+    Disallow `Google-Extended` (this does NOT affect normal Google indexing).
+
+20.3 Content for synthesis & citation (BLUF):
+  - Lead with the answer: open each page/section with a direct, self-contained
+    answer ("Bottom Line Up Front"), then expand. Agents extract the concise,
+    specific, attributable passage — not the throat-clearing intro.
+  - Use clear H1→H2→H3 hierarchy and real <ul>/<ol>/<table> (mirrors §1.3, §9.3).
+  - Be specific, original, and current. Information Agents prioritize fresh,
+    synthesizable facts over generic overviews — refresh cornerstone pages on a
+    cadence (~60–90 days) and keep DateModified accurate (§8.3).
+  - Make key facts explicit via structured data so agents read them rather than
+    infer them (Organization, SoftwareApplication, Product/Offer, FAQPage as a
+    signal per §6.2). Schema must match visible content (§6.4).
+
+20.4 Multimodal search:
+  - Image and video SEO are now primary acquisition channels, not afterthoughts.
+    Enforce descriptive alt text, descriptive filenames, dimensions, and (for
+    video) VideoObject schema + a dedicated landing page (§5, §15).
+
+20.5 Transactional agents (UCP) — track, don't prematurely adopt:
+  - Google's Universal Commerce Protocol (UCP) + WebMCP (§19.2) are emerging for
+    agent-completed transactions/bookings. SafePass.pro is a free password tool
+    (no storefront), so UCP is not applicable today — but expose contact intents
+    cleanly (semantic forms, accurate contact email in schema) so future agentic
+    flows can act on them.

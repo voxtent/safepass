@@ -1,0 +1,73 @@
+# SafePass.pro
+
+> SafePass.pro is a free, browser-based password generator that creates strong, unique passwords with real-time breach checking, strength analysis, and encrypted export — no signup required.
+
+SafePass.pro helps individuals and teams generate cryptographically random passwords locally in the browser. Passwords are never stored on our servers. The tool supports customizable length (8–128 characters), character sets, memorable passphrases, and Have I Been Pwned breach detection.
+
+## Pages
+
+- [Home — Password Generator](https://safepass.pro/): Non-server password generator: create strong passwords in your browser with Have I Been Pwned breach checks—no storage, no sign-up. Free secure web app.
+- [How It Works](https://safepass.pro/how-it-works): Learn how SafePass.pro generates passwords locally in your browser, checks breaches via Have I Been Pwned, and keeps your credentials private.
+- [Password Security Tips](https://safepass.pro/password-tips): Expert password security tips: length, uniqueness, password managers, 2FA, and what to do after a breach. Protect every account you own.
+- [Blog](https://safepass.pro/blog): Guides on password managers, phishing detection, two-factor authentication, and practical steps to protect your online accounts.
+- [Best free password managers](https://safepass.pro/best-free-password-managers): Bitwarden, Proton Pass, KeePassXC and the managers built into Apple, Google and Microsoft: what each free plan really includes and who it suits.
+- [Embeddable password generator widget](https://safepass.pro/embed-password-generator): Add a free, privacy-friendly password generator to your site with one line of HTML. No tracking, no cookies, runs in your visitor's browser.
+- [About](https://safepass.pro/about): SafePass.pro is a small, independent set of password tools built by Ram at Voxtent LLC. Here is how it works, how it is funded and how to get in touch.
+- [Privacy Policy](https://safepass.pro/privacy): Learn how SafePass.pro works as a non-server password generator: passwords are created in your browser—nothing is stored on our servers.
+- [Terms of Service](https://safepass.pro/terms): Read the Terms of Service for SafePass.pro, a free secure password generator. Learn about your rights and responsibilities when using our service.
+- [Passphrase Generator](https://safepass.pro/passphrase-generator): Free passphrase generator: create strong, memorable multi-word passphrases (diceware style) in your browser. Easy to type, hard to crack, never stored.
+- [Wi-Fi Password Generator](https://safepass.pro/wifi-password-generator): Free Wi-Fi password generator with QR share to phone: create a strong WPA2/WPA3 router password in your browser and scan it onto guest devices—never stored.
+- [PIN Generator](https://safepass.pro/pin-generator): Free random PIN generator: create secure 4, 6, or 8-digit PIN codes in your browser. Cryptographically random, no patterns, never stored.
+- [Strength Checker](https://safepass.pro/password-strength-checker): Free password strength checker: test how strong your password is and whether it has been exposed in a data breach — all in your browser, nothing stored.
+- [Password generators](https://safepass.pro/password-generators): Every SafePass.pro password generator in one place: 8 to 32 characters, no symbols, easy to read, passphrases, PINs and Wi-Fi passwords.
+- [Developer tools](https://safepass.pro/developer-tools): Generate JWT secrets, AUTH_SECRET, Django and Flask SECRET_KEY, Laravel APP_KEY, WordPress salts and API keys in your browser. Never stored.
+- [8 character password generator](https://safepass.pro/8-character-password-generator): Generate a strong, random 8-character password in your browser. Letters, numbers and symbols, breach-checked, never stored. Free, no sign-up.
+- [10 character password generator](https://safepass.pro/10-character-password-generator): Generate a strong, random 10-character password in your browser. Letters, numbers and symbols, breach-checked, never stored. Free, no sign-up.
+- [12 character password generator](https://safepass.pro/12-character-password-generator): Generate a strong, random 12-character password in your browser. Letters, numbers and symbols, breach-checked, never stored. Free, no sign-up.
+- [14 character password generator](https://safepass.pro/14-character-password-generator): Generate a strong, random 14-character password in your browser. Letters, numbers and symbols, breach-checked, never stored. Free, no sign-up.
+- [15 character password generator](https://safepass.pro/15-character-password-generator): Generate a strong, random 15-character password in your browser. Letters, numbers and symbols, breach-checked, never stored. Free, no sign-up.
+- [16 character password generator](https://safepass.pro/16-character-password-generator): Generate a strong, random 16-character password in your browser. Letters, numbers and symbols, breach-checked, never stored. Free, no sign-up.
+- [20 character password generator](https://safepass.pro/20-character-password-generator): Generate a strong, random 20-character password in your browser. Letters, numbers and symbols, breach-checked, never stored. Free, no sign-up.
+- [24 character password generator](https://safepass.pro/24-character-password-generator): Generate a strong, random 24-character password in your browser. Letters, numbers and symbols, breach-checked, never stored. Free, no sign-up.
+- [32 character password generator](https://safepass.pro/32-character-password-generator): Generate a strong, random 32-character password in your browser. Letters, numbers and symbols, breach-checked, never stored. Free, no sign-up.
+- [Password generator without symbols](https://safepass.pro/password-generator-without-symbols): For sites that reject special characters: generate a strong password with only letters and numbers. Browser-only, never stored.
+- [Easy-to-read password generator](https://safepass.pro/easy-to-read-password-generator): Generate strong passwords without look-alike characters (l, 1, I, O, 0). Easy to read aloud or type from a screen. Never stored.
+- [JWT secret generator](https://safepass.pro/jwt-secret-generator): Generate a secure random JWT secret (256-bit or 512-bit) in your browser. Hex or base64, with openssl and Node commands. Never stored.
+- [Auth.js / NextAuth secret generator](https://safepass.pro/nextauth-secret-generator): Generate AUTH_SECRET (NEXTAUTH_SECRET) for Auth.js and NextAuth in one click. 32 random bytes, base64, browser-only, never stored.
+- [Better Auth secret generator](https://safepass.pro/better-auth-secret-generator): Generate BETTER_AUTH_SECRET for Better Auth: 32 random bytes, ready for your .env. Created in your browser, never stored.
+- [Django secret key generator](https://safepass.pro/django-secret-key-generator): Generate a Django SECRET_KEY exactly like get_random_secret_key(): 50 characters, browser-only, never stored. Copy into settings or .env.
+- [Flask secret key generator](https://safepass.pro/flask-secret-key-generator): Generate a secure Flask SECRET_KEY (32 bytes hex) in your browser for sessions and CSRF. Never stored.
+- [Laravel APP_KEY generator](https://safepass.pro/laravel-app-key-generator): Generate a Laravel APP_KEY (base64:…, 32 bytes) without artisan. Browser-only, never stored. Paste into .env.
+- [WordPress salt generator](https://safepass.pro/wordpress-salt-generator): Generate all 8 WordPress keys and salts for wp-config.php in your browser. Never stored, no server call.
+- [API key generator](https://safepass.pro/api-key-generator): Generate random API keys and tokens (base64url or hex, 128–512 bit) in your browser. Add a prefix like sk_live_. Never stored.
+- [Random string generator](https://safepass.pro/random-string-generator): Generate cryptographically random strings in hex, base64 or base64url for tokens, salts and IDs. Browser-only, never stored.
+- [Generador de contraseñas](https://safepass.pro/es/generador-de-contrasenas): Crea contraseñas seguras y aleatorias en tu navegador, con verificación de filtraciones. Nunca se guardan ni se envían. Gratis, sin registro.
+- [Contraseñas de 8 caracteres](https://safepass.pro/es/generador-de-contrasenas-de-8-caracteres): Genera una contraseña aleatoria de 8 caracteres con letras, números y símbolos. Se crea en tu navegador y nunca se guarda.
+- [Contraseñas de 12 caracteres](https://safepass.pro/es/generador-de-contrasenas-de-12-caracteres): Genera una contraseña aleatoria de 12 caracteres con letras, números y símbolos. Se crea en tu navegador y nunca se guarda.
+- [Contraseñas de 16 caracteres](https://safepass.pro/es/generador-de-contrasenas-de-16-caracteres): Genera una contraseña aleatoria de 16 caracteres con letras, números y símbolos. Se crea en tu navegador y nunca se guarda.
+- [Generador de PIN](https://safepass.pro/es/generador-de-pin): Genera un PIN numérico aleatorio de 4, 6 u 8 dígitos en tu navegador, sin patrones fáciles como 1234 o 0000. Nunca se guarda.
+- [Contraseña WiFi](https://safepass.pro/es/generador-de-contrasena-wifi): Crea una contraseña WiFi fuerte y fácil de compartir para tu router (WPA2/WPA3). Se genera en tu navegador y nunca se guarda.
+- [Verificador de contraseñas](https://safepass.pro/es/verificador-de-contrasenas): Comprueba qué tan segura es tu contraseña y si apareció en filtraciones, sin que salga de tu navegador. Gratis y privado.
+- [What Is Credential Stuffing? How to Stop It](https://safepass.pro/blog/what-is-credential-stuffing): Credential stuffing is automated login abuse using stolen email/password pairs from other breaches. Here's how it works and how unique passwords stop it.
+- [What Is Spear Phishing? How to Spot It](https://safepass.pro/blog/what-is-spear-phishing): Spear phishing is targeted phishing that uses your name, job, or recent events to steal passwords. Here's how it differs from mass phishing and how to stay safe.
+- [Chrome Extensions Are Stealing Your Passwords](https://safepass.pro/blog/chrome-extensions-stealing-passwords): Google is preparing Chrome defenses against New Tab hijacker extensions. Here's how malicious extensions steal passwords — and how to check if yours are exposed.
+- [UK Police Data Breach: Password Reuse Risk](https://safepass.pro/blog/uk-police-pnld-data-breach-password-reuse): ExfilSquad leaked PNLD contact data for 100K+ UK police and justice staff. Officials deny password theft — but exposed emails plus reuse still put accounts at risk.
+- [How to Share Wi-Fi Password with a QR Code](https://safepass.pro/blog/share-wifi-password-qr-code): Stop reading random characters aloud. Generate a strong Wi-Fi password, show a QR code on your laptop, and let guests scan it to copy — all in your browser, nothing stored.
+- [Meta AI Instagram Hack: Password Risk in 2026](https://safepass.pro/blog/meta-ai-instagram-hack-password-security): Meta's AI support bot was tricked into resetting Instagram passwords — no database breach required. Here's who was hit, who was safe, and how to check your passwords.
+- [DentaQuest Breach: Is Your Password Exposed?](https://safepass.pro/blog/dentaquest-data-breach): 2.6M DentaQuest members' data is now public. Here's what leaked, what didn't, and how to lock down your accounts in minutes with a fresh password.
+- [Two-Factor Authentication: A Practical Guide](https://safepass.pro/blog/two-factor-authentication-guide): Two-factor authentication blocks most account takeovers even if your password leaks. Learn how 2FA works and which method to choose.
+- [How to Spot Phishing Emails Before You Click](https://safepass.pro/blog/how-to-spot-phishing-emails): Phishing emails impersonate people you trust to steal passwords and payments. Check the sender, the real link, and any false urgency before you act.
+- [Why You Need a Password Manager in 2026](https://safepass.pro/blog/why-use-a-password-manager): A password manager creates and stores a unique, strong password for every account, so one breach can't cascade. Here's how it works and how to pick one.
+
+## Features
+
+- Customizable password length and character sets
+- Have I Been Pwned breach checking (k-anonymity model)
+- Password strength meter
+- Memorable passphrase and easy-to-read modes
+- Encrypted password export
+- Dedicated tool pages (passphrase, Wi-Fi, PIN, strength checker)
+
+## Contact
+
+- Website: https://safepass.pro/

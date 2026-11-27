@@ -1,0 +1,45 @@
+name: Submit URLs to IndexNow
+
+# IndexNow notifies search engines (Bing, Yandex, Seznam, Naver, and
+# increasingly Google) to recrawl your URLs.
+#
+# The job fetches https://safepass.pro/sitemap.xml (live deploy) and submits
+# those <loc> URLs — not the local checkout — so engines always get what is
+# actually online. Run AFTER the new pages and the key file are live; otherwise
+# the preflight checks fail or the API returns 403/422.
+#
+#   - Trigger manually from the Actions tab once the deploy is live, OR
+#   - Uncomment the `release` trigger below if a published release means the
+#     site has already been deployed.
+on:
+  workflow_dispatch:
+  # release:
+  #   types: [published]
+
+jobs:
+  indexnow:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify live sitemap is reachable
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /tmp/safepass-sitemap.xml -w "%{http_code}" "https://safepass.pro/sitemap.xml")
+          echo "sitemap.xml HTTP $code"
+          test "$code" = "200"
+          grep -q "<urlset" /tmp/safepass-sitemap.xml
+          echo "URL count: $(grep -c "<loc>" /tmp/safepass-sitemap.xml || true)"
+          head -n 40 /tmp/safepass-sitemap.xml
+
+      - name: Submit live sitemap URLs to IndexNow
+        run: npm run indexnow

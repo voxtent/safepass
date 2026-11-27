@@ -1,0 +1,371 @@
+/* SafePass.pro landing design system */
+
+.bg-noise {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px, 30px 30px;
+}
+
+.slider-custom {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #E6E0D6;
+  outline: none;
+}
+
+.slider-custom::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #B8653F;
+  box-shadow: 0 1px 3px rgba(20, 32, 26, 0.25);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.slider-custom::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.slider-custom::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #B8653F;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.slider-custom::-moz-range-thumb:hover {
+  transform: scale(1.2);
+}
+
+.font-geist-mono {
+  font-family: "JetBrains Mono", "Geist Mono", ui-monospace, monospace;
+}
+
+.font-space-grotesk {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+.landing-page {
+  scroll-behavior: smooth;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Design tokens (Nov 2026 refresh)                                     */
+/*   ink #14201A · muted #5F6B64 · line #E6E0D6 · page #FAF8F4          */
+/*   brand #0A1F13 / #13301F · accent #B8653F · soft accent #F6E9E1     */
+/* ------------------------------------------------------------------ */
+
+/* Page shell (inner routes) */
+.safepass-page {
+  @apply min-h-screen font-space-grotesk bg-[#FAF8F4] text-[#14201A] flex flex-col;
+}
+
+.safepass-main {
+  @apply flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-20;
+}
+
+.sp-h1 {
+  @apply text-[2rem] leading-[1.1] sm:text-5xl font-bold tracking-tight text-[#14201A];
+  text-wrap: balance;
+}
+
+.sp-h2 {
+  @apply text-2xl sm:text-3xl font-bold tracking-tight text-[#14201A];
+}
+
+.sp-eyebrow {
+  @apply text-sm font-medium text-[#B8653F];
+}
+
+.sp-label {
+  @apply text-sm font-medium text-[#14201A];
+}
+
+.sp-note {
+  @apply text-sm text-[#5F6B64] bg-[#F6E9E1] rounded-xl px-4 py-3;
+}
+
+.sp-badge {
+  @apply text-xs font-semibold text-[#0A1F13] bg-[#DDF1E4] rounded-full px-2.5 py-1 whitespace-nowrap;
+}
+
+.sp-avatar {
+  @apply w-11 h-11 rounded-full bg-[#0A1F13] text-white font-bold flex items-center justify-center shrink-0;
+}
+
+/* Header */
+.sp-header {
+  @apply sticky top-0 z-50 border-b border-[#E6E0D6];
+  background: rgba(250, 248, 244, 0.85);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.sp-header-inner {
+  @apply max-w-6xl mx-auto h-16 px-5 sm:px-8 flex items-center justify-between gap-4;
+}
+
+.sp-logo {
+  @apply w-8 h-8 rounded-lg bg-[#0A1F13] text-[#E3B79F] flex items-center justify-center;
+}
+
+.sp-logo-dark {
+  @apply bg-white/10;
+}
+
+.sp-nav-link {
+  @apply px-3 py-2 rounded-full whitespace-nowrap text-[0.95rem] font-medium text-[#3D4A43] hover:text-[#14201A] hover:bg-[#EFEBE3] transition-colors;
+}
+
+.sp-nav-link[aria-current="page"] {
+  @apply text-[#14201A] bg-[#EFEBE3];
+}
+
+.sp-menu-btn {
+  @apply w-10 h-10 rounded-full flex items-center justify-center text-[#14201A] hover:bg-[#EFEBE3];
+}
+
+.sp-mobile-menu {
+  @apply border-t border-[#E6E0D6] bg-[#FAF8F4] px-3 pb-4 pt-2;
+}
+
+.sp-mobile-link {
+  @apply block rounded-xl px-4 py-3 text-base font-medium text-[#14201A] hover:bg-[#EFEBE3];
+}
+
+.sp-mobile-link[aria-current="page"] {
+  @apply bg-[#EFEBE3];
+}
+
+.sp-lang {
+  @apply flex items-center rounded-full border border-[#E6E0D6] bg-white p-0.5 text-xs font-semibold;
+}
+
+.sp-lang a {
+  @apply px-2.5 py-1 rounded-full text-[#5F6B64] hover:text-[#14201A];
+}
+
+.sp-lang a[aria-current="true"] {
+  @apply bg-[#0A1F13] text-white;
+}
+
+/* Buttons */
+.sp-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold text-sm px-5 py-3 transition-colors whitespace-nowrap;
+}
+
+.sp-btn-sm {
+  @apply px-4 py-2;
+}
+
+.sp-btn-primary {
+  @apply bg-[#0A1F13] text-white hover:bg-[#1E4A30];
+}
+
+.sp-btn-ghost {
+  @apply bg-white text-[#14201A] border border-[#E6E0D6] hover:border-[#B8653F];
+}
+
+.sp-btn-on-dark {
+  @apply bg-white/10 text-white hover:bg-white/20 px-4 py-2;
+}
+
+.sp-icon-btn {
+  @apply w-10 h-10 rounded-full inline-flex items-center justify-center text-[#9DB3A5] hover:text-white hover:bg-white/10 transition-colors;
+}
+
+/* Tool card */
+.sp-tool {
+  @apply rounded-3xl overflow-hidden border border-[#E6E0D6] bg-white;
+  box-shadow: 0 1px 2px rgba(20, 32, 26, 0.04), 0 12px 32px -12px rgba(20, 32, 26, 0.18);
+}
+
+.sp-tool-output {
+  @apply bg-[#0A1F13] text-white;
+  background-image: radial-gradient(120% 80% at 0% 0%, #1B4630 0%, rgba(10, 31, 19, 0) 60%);
+}
+
+.sp-check {
+  @apply flex items-center gap-3 rounded-xl border border-[#E6E0D6] px-3 py-2.5 text-sm text-[#14201A] cursor-pointer hover:border-[#B8653F] transition-colors;
+}
+
+.sp-check input {
+  @apply w-4 h-4 shrink-0 rounded accent-[#0A1F13];
+}
+
+.sp-check:has(input:checked) {
+  @apply border-[#0A1F13] bg-[#F3F7F4];
+}
+
+.sp-input {
+  @apply w-full rounded-xl border border-[#E6E0D6] bg-white px-3 py-2.5 text-sm text-[#14201A] focus:outline-none focus:border-[#B8653F];
+}
+
+.sp-code {
+  @apply font-geist-mono text-sm rounded-xl bg-[#F3F0EA] border border-[#E6E0D6] px-3 py-2.5 text-[#14201A];
+}
+
+.sp-tip {
+  @apply flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 rounded-2xl border border-[#E6E0D6] bg-white px-5 py-4;
+}
+
+.sp-tip-icon {
+  @apply w-10 h-10 rounded-full bg-[#F6E9E1] text-[#B8653F] flex items-center justify-center shrink-0;
+}
+
+.sp-tip-link {
+  @apply inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A1F13] hover:text-[#B8653F] whitespace-nowrap;
+}
+
+/* Footer */
+.sp-footer {
+  @apply bg-[#0A1F13] text-white;
+}
+
+/* Embed */
+.sp-embed {
+  @apply min-h-screen font-space-grotesk bg-transparent p-3 sm:p-4 flex flex-col items-center gap-3;
+}
+
+.sp-embed-credit {
+  @apply text-xs text-[#5F6B64] text-center;
+}
+
+.sp-embed-credit a {
+  @apply font-semibold text-[#0A1F13] underline underline-offset-2;
+}
+
+.sp-embed-preview {
+  @apply rounded-2xl border border-[#E6E0D6] bg-[#FAF8F4] mt-4;
+}
+
+/* Prose for articles / legal / tips */
+.safepass-prose {
+  @apply max-w-none text-[#3D4A43] text-[1.05rem] leading-relaxed;
+}
+
+.safepass-prose h2 {
+  @apply text-[#14201A] text-2xl font-bold tracking-tight mt-10 mb-3 scroll-mt-24;
+}
+
+.safepass-prose > div:first-child > h2:first-child,
+.safepass-prose > h2:first-child {
+  @apply mt-0;
+}
+
+.safepass-prose h3 {
+  @apply text-[#14201A] text-xl font-semibold mt-8 mb-3 scroll-mt-24;
+}
+
+.safepass-prose p {
+  @apply mb-4;
+}
+
+.safepass-prose ul,
+.safepass-prose ol {
+  @apply mb-4 pl-6 space-y-2;
+}
+
+.safepass-prose ul {
+  @apply list-disc;
+}
+
+.safepass-prose ol {
+  @apply list-decimal;
+}
+
+.safepass-prose a {
+  @apply text-[#B8653F] font-medium underline decoration-[#E3B79F] underline-offset-2 hover:decoration-[#B8653F];
+}
+
+.safepass-prose code {
+  @apply font-geist-mono text-sm bg-[#F3F0EA] px-1.5 py-0.5 rounded text-[#14201A];
+}
+
+.safepass-prose strong {
+  @apply text-[#14201A] font-semibold;
+}
+
+/* Cards & panels */
+.safepass-card,
+.sp-card {
+  @apply rounded-2xl border border-[#E6E0D6] bg-white;
+  box-shadow: 0 1px 2px rgba(20, 32, 26, 0.04);
+}
+
+.safepass-card-dark {
+  @apply rounded-3xl bg-[#0A1F13] text-[#E8F5E9] border border-white/5;
+  box-shadow: 0 12px 32px -12px rgba(20, 32, 26, 0.35);
+}
+
+.safepass-link-card {
+  @apply flex items-center justify-between gap-3 rounded-xl border border-[#E6E0D6] bg-white px-4 py-3 text-[0.95rem] font-medium text-[#14201A] hover:border-[#B8653F] hover:shadow-sm transition-all;
+}
+
+.safepass-link-card svg {
+  @apply text-[#B8653F];
+}
+
+.safepass-link-card-lg {
+  @apply py-4;
+}
+
+.safepass-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#0A1F13] text-white text-sm font-semibold px-6 py-3 hover:bg-[#1E4A30] transition-colors;
+}
+
+.safepass-btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#E6E0D6] bg-white text-[#14201A] text-sm font-semibold px-6 py-3 hover:border-[#B8653F] transition-colors;
+}
+
+.safepass-breadcrumb {
+  @apply flex flex-wrap items-center gap-1 text-sm text-[#5F6B64];
+}
+
+.safepass-breadcrumb a {
+  @apply hover:text-[#B8653F] transition-colors;
+}
+
+.safepass-breadcrumb [aria-current="page"] {
+  @apply text-[#14201A];
+}
+
+.safepass-faq details {
+  @apply border border-[#E6E0D6] rounded-2xl bg-white px-5 py-4;
+}
+
+.safepass-faq summary {
+  @apply font-semibold text-[#14201A] cursor-pointer list-none flex justify-between items-center gap-4;
+}
+
+.safepass-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.safepass-faq details[open] .sp-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.sp-faq-chevron {
+  @apply text-[#5F6B64] transition-transform;
+}

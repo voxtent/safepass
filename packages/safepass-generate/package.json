@@ -1,0 +1,18 @@
+{
+  "name": "safepass-generate",
+  "version": "0.1.0",
+  "description": "Tiny, dependency-free, unbiased password, PIN and secret generators built on Web Crypto. Works in browsers and Node 19+.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "keywords": ["password", "generator", "passphrase", "pin", "secret", "jwt", "webcrypto"],
+  "homepage": "https://safepass.pro",
+  "license": "MIT",
+  "engines": { "node": ">=19" }
+}

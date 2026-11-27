@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  password-generator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: password-generator
+    ports:
+      - "12000:12000"
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    # Add healthcheck to monitor app status
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "http://localhost:12000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    # volumes:
+      # If you need to persist any data (uncomment if needed)
+      # - ./logs:/app/logs
