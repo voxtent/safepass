@@ -2,6 +2,8 @@ import { Link } from "wouter";
 import { Shield } from "lucide-react";
 import { FOOTER_LEGAL_LINKS, FOOTER_SITE_LINKS, PRIMARY_NAV } from "@/lib/siteRoutes";
 import { TOOL_PAGES } from "@shared/toolPages";
+import { SOURCE_REPO_URL } from "@shared/site";
+import { GitHubMark } from "@/components/GitHubMark";
 import type { Lang } from "@/lib/i18n";
 
 const POPULAR_GENERATORS = [
@@ -39,6 +41,15 @@ export function LandingFooter({ lang = "en" }: { lang?: Lang }) {
               </a>
               .
             </p>
+            <a
+              href={SOURCE_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sp-footer-github"
+            >
+              <GitHubMark size={18} />
+              {lang === "es" ? "Ver el código en GitHub" : "View the source on GitHub"}
+            </a>
           </div>
 
           {columns.map((col) => (

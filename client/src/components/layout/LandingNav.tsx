@@ -5,6 +5,8 @@ import { PRIMARY_NAV } from "@/lib/siteRoutes";
 import { getAlternates, getPageLang } from "@shared/generatedPages";
 import { SECRET_PATHS, PASSWORD_TOOL_PATHS } from "@/lib/navSections";
 import { SiteNavLink } from "./SiteNavLink";
+import { GitHubMark } from "@/components/GitHubMark";
+import { SOURCE_REPO_URL } from "@shared/site";
 
 function isNavActive(href: string, location: string): boolean {
   if (href === "/password-generators") return PASSWORD_TOOL_PATHS.has(location);
@@ -33,6 +35,7 @@ export function LandingNav() {
   const [location] = useLocation();
   const [open, setOpen] = useState(false);
   const isEs = getPageLang(location) === "es";
+  const sourceLabel = isEs ? "Ver el código en GitHub" : "View the source on GitHub";
 
   useEffect(() => setOpen(false), [location]);
 
@@ -62,6 +65,16 @@ export function LandingNav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <a
+            href={SOURCE_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sp-icon-btn"
+            aria-label={sourceLabel}
+            title={sourceLabel}
+          >
+            <GitHubMark size={20} />
+          </a>
           <LanguageSwitch location={location} />
           <Link href={location === "/" ? "/password-strength-checker" : "/"} className="sp-btn sp-btn-primary sp-btn-sm !hidden sm:!inline-flex">
             {location === "/" ? "Check a password" : "Generate a password"}
@@ -100,6 +113,17 @@ export function LandingNav() {
               />
             </li>
           ))}
+          <li>
+            <a
+              href={SOURCE_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sp-mobile-link flex items-center gap-2"
+            >
+              <GitHubMark size={18} />
+              {isEs ? "Código en GitHub" : "Source code on GitHub"}
+            </a>
+          </li>
         </ul>
       </nav>
     </header>

@@ -20,6 +20,12 @@ export const CONTACT = {
   security: "security@voxtent.com",
 } as const;
 
+/**
+ * Public source code for the tools. Linked from the footer and /about so
+ * anyone can check that passwords never leave the browser.
+ */
+export const SOURCE_REPO_URL = "https://github.com/voxtent/safepass";
+
 export const SITE_SHARE = {
   title: "SafePass.pro — non-server password generator",
   text: "Generate strong passwords in your browser—no server-side generation. Breach checks via Have I Been Pwned. No sign-up.",

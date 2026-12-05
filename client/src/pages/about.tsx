@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { PageShell } from "@/components/layout/PageShell";
 import { getPageMeta } from "@/lib/siteRoutes";
 import { AUTHOR } from "@shared/author";
-import { CONTACT, PARENT_ORG } from "@shared/site";
+import { CONTACT, PARENT_ORG, SOURCE_REPO_URL } from "@shared/site";
 
 const META = getPageMeta("/about")!;
 
@@ -27,7 +27,11 @@ export default function About() {
             Most online password generators work fine, but you can&apos;t tell what happens to the password after you
             click. SafePass.pro is built so you don&apos;t have to trust us: passwords, passphrases, PINs and
             developer secrets are created on your device with the browser&apos;s Web Crypto API and are never sent to
-            our server.
+            our server. The code is open source, so you can check that for yourself:{" "}
+            <a href={SOURCE_REPO_URL} target="_blank" rel="noopener noreferrer">
+              view the source on GitHub
+            </a>
+            .
           </p>
           <h2>How it works</h2>
           <p>
